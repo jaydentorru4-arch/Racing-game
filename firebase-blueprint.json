@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "An online multiplayer racing room for 2 to 8 players.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "hostId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["lobby", "countdown", "racing", "finished"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["ffa", "team"]
+        },
+        "trackId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "randomTrack": {
+          "type": "boolean"
+        },
+        "aiCount": {
+          "type": "integer"
+        },
+        "maxPlayers": {
+          "type": "integer"
+        },
+        "playerCount": {
+          "type": "integer"
+        },
+        "raceSeed": {
+          "type": "integer"
+        },
+        "countdownStartMs": {
+          "type": "number"
+        },
+        "winnerName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "winningTeam": {
+          "type": "string",
+          "enum": ["none", "red", "blue"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomCode",
+        "hostId",
+        "hostName",
+        "status",
+        "mode",
+        "trackId",
+        "randomTrack",
+        "aiCount",
+        "maxPlayers",
+        "playerCount",
+        "raceSeed",
+        "countdownStartMs",
+        "winnerName",
+        "winningTeam",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "A connected human racer inside an online room.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "characterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "team": {
+          "type": "string",
+          "enum": ["none", "red", "blue"]
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "isHost": {
+          "type": "boolean"
+        },
+        "connected": {
+          "type": "boolean"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "vx": {
+          "type": "number"
+        },
+        "vy": {
+          "type": "number"
+        },
+        "progressS": {
+          "type": "number"
+        },
+        "spinAngle": {
+          "type": "number"
+        },
+        "isBoosting": {
+          "type": "boolean"
+        },
+        "coinsCollected": {
+          "type": "integer"
+        },
+        "finished": {
+          "type": "boolean"
+        },
+        "finishTimeMs": {
+          "type": "number"
+        },
+        "lastSeenMs": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "characterId",
+        "team",
+        "ready",
+        "isHost",
+        "connected",
+        "x",
+        "y",
+        "z",
+        "vx",
+        "vy",
+        "progressS",
+        "spinAngle",
+        "isBoosting",
+        "coinsCollected",
+        "finished",
+        "finishTimeMs",
+        "lastSeenMs",
+        "updatedAt"
+      ]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Lobby chat or quick-chat message in a room.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["chat", "quick", "system"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "senderName", "text", "kind", "createdAt"]
+    },
+    "RoomCoin": {
+      "title": "RoomCoin",
+      "description": "Synchronized coin pickup record within a room race.",
+      "type": "object",
+      "properties": {
+        "coinId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "collectedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["coinId", "collectedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Multiplayer racing rooms keyed by room code."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Connected racers and real-time race telemetry in a room."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Quick chat and lobby messages in a room."
+    },
+    "/rooms/{roomId}/coins/{coinId}": {
+      "schema": { "$ref": "#/entities/RoomCoin" },
+      "description": "Collected coin state synced across players in a room."
+    }
+  }
+}

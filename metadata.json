@@ -1,0 +1,6 @@
+{
+  "name": "Marble Mayhem",
+  "description": "Fast-paced 2D arcade marble racing game with 4 themed tracks, 10 unlockable marbles, physics collisions, and AI opponents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
